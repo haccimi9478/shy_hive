@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: rgb(0, 0, 0);
+  font-family: 'PingFang SC', 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Group 68 流动光效 */
+.group-68-container {
+  position: relative;
+  border-radius: 19px;
+  overflow: visible;
+}
+
+.group-68-glow-border {
+  position: absolute;
+  inset: -3px;
+  border-radius: 22px;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.group-68-glow-line {
+  position: absolute;
+  border-radius: 22px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(133, 94, 238, 0) 30%,
+    rgba(133, 94, 238, 0.8) 40%,
+    rgba(177, 91, 230, 1) 50%,
+    rgba(133, 94, 238, 0.8) 60%,
+    rgba(133, 94, 238, 0) 70%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: group68Flow 8s ease-in-out infinite;
+  filter: blur(1px);
+}
+
+.group-68-glow-line-1 {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  width: 100%;
+}
+
+.group-68-glow-line-2 {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  width: 100%;
+  animation: group68Flow 8s ease-in-out infinite reverse;
+}
+
+.group-68-glow-border::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 22px 0 0 22px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(133, 94, 238, 0) 30%,
+    rgba(133, 94, 238, 0.8) 40%,
+    rgba(177, 91, 230, 1) 50%,
+    rgba(133, 94, 238, 0.8) 60%,
+    rgba(133, 94, 238, 0) 70%,
+    transparent 100%
+  );
+  background-size: 100% 200%;
+  animation: group68FlowVertical 8s ease-in-out infinite;
+  filter: blur(1px);
+}
+
+.group-68-glow-border::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 0 22px 22px 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(133, 94, 238, 0) 30%,
+    rgba(133, 94, 238, 0.8) 40%,
+    rgba(177, 91, 230, 1) 50%,
+    rgba(133, 94, 238, 0.8) 60%,
+    rgba(133, 94, 238, 0) 70%,
+    transparent 100%
+  );
+  background-size: 100% 200%;
+  animation: group68FlowVertical 8s ease-in-out infinite reverse;
+  filter: blur(1px);
+}
+
+@keyframes group68Flow {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes group68FlowVertical {
+  0% {
+    background-position: 0 -200%;
+  }
+  100% {
+    background-position: 0 200%;
+  }
+}
+
